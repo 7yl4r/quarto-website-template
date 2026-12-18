@@ -1,0 +1,75 @@
+---
+title: "Mangroves Around Placencia, Belize"
+author: "Tylar"
+date: "2026-12-18"
+categories: [maps, mangroves, remote sensing]
+description: "An interactive Leaflet map of a 2025 mangrove classification raster (GeoTIFF) rendered directly in the browser."
+resources:
+  - Mangrove_placencia_2025_class1.tif
+---
+
+This post shows how to put a GeoTIFF on an interactive [Leaflet](https://leafletjs.com/) map
+in a Quarto post.
+The raster is a 2025 mangrove classification for the Placencia peninsula in southern Belize
+(10 m pixels, WGS 84 / UTM zone 16N). Pixels with a value of `1` are classified as mangrove,
+and `0` is everything else.
+
+```{=html}
+<!-- Load the map libraries -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/georaster@1.6.0/dist/georaster.browser.bundle.min.js"></script>
+<script src="https://unpkg.com/georaster-layer-for-leaflet@4.1.2/dist/v3/webpack/bundle/georaster-layer-for-leaflet.min.js"></script>
+
+<!-- The box the map will be drawn in -->
+<div id="map" style="height: 600px;"></div>
+
+<script>
+  // 1. Make a map with satellite imagery in the background
+  let map = L.map("map");
+  L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    { attribution: "Imagery &copy; Esri" }
+  ).addTo(map);
+
+  // 2. Pick a color for each pixel: green for mangrove (1), nothing otherwise
+  function pickColor(pixel) {
+    if (pixel[0] === 1) {
+      return "red";
+    }
+    return null;
+  }
+
+  // 3. Download the GeoTIFF and 4. draw it on the map
+  async function addMangroves() {
+    let file = await fetch("Mangrove_placencia_2025_class1.tif");
+    let raster = await parseGeoraster(await file.arrayBuffer());
+
+    let layer = new GeoRasterLayer({
+      georaster: raster,
+      pixelValuesToColorFn: pickColor,
+      resolution: 256  // higher = sharper pixels
+    });
+    layer.addTo(map);
+    map.fitBounds(layer.getBounds());  // zoom to the raster
+  }
+
+  addMangroves();
+</script>
+```
+
+## How it works
+
+1. The GeoTIFF lives in the same folder as this post (`index.qmd`) and is listed under
+   `resources:` in the front matter, so Quarto copies it into the rendered site.
+2. `L.map("map")` creates a [Leaflet](https://leafletjs.com/) map inside the `<div id="map">` box,
+   and `L.tileLayer(...)` adds satellite imagery underneath.
+3. The `pickColor` function is called for every pixel: mangrove pixels become green and
+   everything else is transparent, so the satellite imagery shows through.
+4. `addMangroves` downloads the file, reads it with [georaster](https://github.com/GeoTIFF/georaster),
+   and draws it with [georaster-layer-for-leaflet](https://github.com/GeoTIFF/georaster-layer-for-leaflet).
+   It uses `await` because downloading a file takes a moment, and the next line has to wait for it.
+
+Because everything runs client-side, the GitHub Actions publish workflow does not need any
+geospatial packages installed. For much larger rasters, consider converting to a
+[Cloud Optimized GeoTIFF](https://www.cogeo.org/) so the browser only downloads the tiles it needs.
