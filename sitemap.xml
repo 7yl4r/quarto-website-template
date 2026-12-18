@@ -2,14 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://7yl4r.github.io/quarto-website-template/index.html</loc>
-    <lastmod>2026-03-26T15:50:51.706Z</lastmod>
+    <lastmod>2026-12-18T19:41:11.816Z</lastmod>
   </url>
   <url>
     <loc>https://7yl4r.github.io/quarto-website-template/articles/2026-02-example-article.html</loc>
-    <lastmod>2026-03-26T15:50:51.706Z</lastmod>
+    <lastmod>2026-12-18T19:41:11.814Z</lastmod>
+  </url>
+  <url>
+    <loc>https://7yl4r.github.io/quarto-website-template/articles/2026-12-placencia-mangroves/index.html</loc>
+    <lastmod>2026-12-18T19:41:11.816Z</lastmod>
   </url>
   <url>
     <loc>https://7yl4r.github.io/quarto-website-template/about.html</loc>
-    <lastmod>2026-03-26T15:50:51.706Z</lastmod>
+    <lastmod>2026-12-18T19:41:11.814Z</lastmod>
   </url>
 </urlset>

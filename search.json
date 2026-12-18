@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "INSERT TITLE HERE",
     "section": "",
-    "text": "USF Libraries Workshop\n\n\n\n\n\n\n\n\nMar 2, 2026\n\n\nTylar\n\n\n\n\n\nNo matching items"
+    "text": "Mangroves Around Placencia, Belize\n\n\n\nmaps\n\nmangroves\n\nremote sensing\n\n\n\n\nAn interactive Leaflet map of a 2025 mangrove classification raster (GeoTIFF) rendered directly in the browser.\n\n\n\n\n\n\nDec 18, 2026\n\n\nTylar\n\n\n\n\n\n\n\n\n\n\n\n\nUSF Libraries Workshop\n\n\n\n\n\n\n\n\n\n\nMar 2, 2026\n\n\nTylar\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "articles/2026-02-example-article.html",
@@ -12,6 +12,20 @@
     "title": "USF Libraries Workshop",
     "section": "",
     "text": "This website begun with a workshop from USF Libraries.\n\n\n\nusf libraries logo"
+  },
+  {
+    "objectID": "articles/2026-12-placencia-mangroves/index.html",
+    "href": "articles/2026-12-placencia-mangroves/index.html",
+    "title": "Mangroves Around Placencia, Belize",
+    "section": "",
+    "text": "This post shows how to put a GeoTIFF on an interactive Leaflet map in a Quarto post. The raster is a 2025 mangrove classification for the Placencia peninsula in southern Belize (10 m pixels, WGS 84 / UTM zone 16N). Pixels with a value of 1 are classified as mangrove, and 0 is everything else."
+  },
+  {
+    "objectID": "articles/2026-12-placencia-mangroves/index.html#how-it-works",
+    "href": "articles/2026-12-placencia-mangroves/index.html#how-it-works",
+    "title": "Mangroves Around Placencia, Belize",
+    "section": "How it works",
+    "text": "How it works\n\nThe GeoTIFF lives in the same folder as this post (index.qmd) and is listed under resources: in the front matter, so Quarto copies it into the rendered site.\nL.map(\"map\") creates a Leaflet map inside the &lt;div id=\"map\"&gt; box, and L.tileLayer(...) adds satellite imagery underneath.\nThe pickColor function is called for every pixel: mangrove pixels become green and everything else is transparent, so the satellite imagery shows through.\naddMangroves downloads the file, reads it with georaster, and draws it with georaster-layer-for-leaflet. It uses await because downloading a file takes a moment, and the next line has to wait for it.\n\nBecause everything runs client-side, the GitHub Actions publish workflow does not need any geospatial packages installed. For much larger rasters, consider converting to a Cloud Optimized GeoTIFF so the browser only downloads the tiles it needs."
   },
   {
     "objectID": "about.html",
